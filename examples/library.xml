@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config>
+  <constant name="title">
+    <string>Мифы &amp; легенды</string>
+  </constant>
+  <constant name="shelf">
+    <array>
+      <string>Мифы &amp; легенды</string>
+      <number>10</number>
+    </array>
+  </constant>
+</config>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config>
+  <constant name="scene">
+    <string>Антракт</string>
+  </constant>
+  <constant name="cue">
+    <array>
+      <string>Антракт</string>
+      <number>16</number>
+    </array>
+  </constant>
+  <array>
+    <array>
+      <string>Антракт</string>
+      <number>16</number>
+    </array>
+    <string>Занавес</string>
+  </array>
+</config>

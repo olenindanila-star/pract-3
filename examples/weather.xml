@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config>
+  <constant name="north">
+    <array>
+      <number>7</number>
+      <number>8</number>
+    </array>
+  </constant>
+  <constant name="readings">
+    <array>
+      <array>
+        <number>7</number>
+        <number>8</number>
+      </array>
+      <array>
+        <number>6</number>
+        <number>9</number>
+      </array>
+    </array>
+  </constant>
+</config>

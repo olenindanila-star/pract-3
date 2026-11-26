@@ -25,7 +25,8 @@ class ConfigError(ValueError):
 
 def error_at(token, message):
     """Добавить координаты токена к сообщению."""
-    return ConfigError(f"Строка {token.line}, столбец {token.column}. {message}")
+    position = f"Строка {token.line}, столбец {token.column}"
+    return ConfigError(f"{position}. {message}")
 
 
 def value_xml(node, constants):
