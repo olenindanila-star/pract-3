@@ -1,0 +1,15 @@
+start: (declaration | value)*
+declaration: NAME "<-" value ";"
+?value: OCTAL -> number
+      | STRING -> string
+      | "array" "(" [value ("," value)*] ")" -> array
+      | "!{" NAME "}" -> reference
+
+NAME: /[_a-zA-Z][_a-zA-Z0-9]*/
+OCTAL: /0[oO][0-7]+/
+STRING: /"[^"\r\n]*"/
+COMMENT: /(?s:#\|.*?\|#)/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
