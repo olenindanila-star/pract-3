@@ -6,7 +6,7 @@ import sys
 from copy import deepcopy
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as et
 
 from lark import Lark, UnexpectedInput
 
@@ -37,7 +37,7 @@ def value_xml(node, constants):
             raise error_at(first, f"Неизвестная константа {first}.")
         return deepcopy(constants[first])
 
-    element = ET.Element(str(node.data))
+    element = et.Element(str(node.data))
     if node.data == "array":
         element.extend(value_xml(item, constants) for item in rest)
     elif node.data == "number":
@@ -61,19 +61,19 @@ def translate(source):
         ) from exc
 
     constants = {}
-    root = ET.Element("config")
+    root = et.Element("config")
     for node in program.children:
         if node.data == "declaration":
             name, value = node.children
             if name in constants:
                 raise error_at(name, f"Повторное объявление {name}.")
             constants[name] = value_xml(value, constants)
-            entry = ET.SubElement(root, "constant", name=str(name))
+            entry = et.SubElement(root, "constant", name=str(name))
             entry.append(constants[name])
         else:
             root.append(value_xml(node, constants))
-    ET.indent(root, space="  ")
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
+    et.indent(root, space="  ")
+    return et.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
 
 
 def write_result(path, data):

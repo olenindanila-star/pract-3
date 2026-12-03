@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as et
 
 from src.translator import ConfigError, translate
 
@@ -14,7 +14,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "src" / "translator.py"
 
 
 def parsed(source):
-    return ET.fromstring(translate(source))
+    return et.fromstring(translate(source))
 
 
 class LanguageTests(unittest.TestCase):
@@ -23,9 +23,9 @@ class LanguageTests(unittest.TestCase):
         for name in ("library", "weather", "theater"):
             with self.subTest(example=name):
                 source = (examples / f"{name}.cfg").read_text(encoding="utf-8")
-                expected = ET.parse(examples / f"{name}.xml").getroot()
-                self.assertEqual(ET.tostring(parsed(source)),
-                                 ET.tostring(expected))
+                expected = et.parse(examples / f"{name}.xml").getroot()
+                self.assertEqual(et.tostring(parsed(source)),
+                                 et.tostring(expected))
 
     def test_octal_numbers(self):
         root = parsed("0o0 0O17 0o007")
@@ -90,7 +90,7 @@ class CommandTests(unittest.TestCase):
             result = self.invoke('"чай"'.encode("utf-8-sig"), "-o", output)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, b"")
-            self.assertEqual(ET.parse(output).getroot()[0].text, "чай")
+            self.assertEqual(et.parse(output).getroot()[0].text, "чай")
 
     def test_failed_input_preserves_output(self):
         with TemporaryDirectory() as folder:
